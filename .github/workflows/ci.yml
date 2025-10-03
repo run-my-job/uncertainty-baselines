@@ -1,17 +1,9 @@
 name: GitHub Action pytest
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-
+on: push
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install Python 3
@@ -41,7 +33,7 @@ jobs:
           python -m unittest -v uncertainty_baselines/*_test.py
   # NOTE: These JFT directory tests are split out to lower the total runtime.
   test_jft_active_learning:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install Python 3
@@ -62,7 +54,7 @@ jobs:
           python -m unittest -v active_learning_test.py
           python -m unittest -v al_utils_test.py
   test_jft_batchensemble:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install Python 3
@@ -82,7 +74,7 @@ jobs:
           cd baselines/jft
           python -m unittest -v batchensemble_test.py
   test_jft_deep_ensemble:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install Python 3
@@ -102,7 +94,7 @@ jobs:
           cd baselines/jft
           python -m unittest -v deep_ensemble_test.py
   test_jft_deterministic:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install Python 3
@@ -122,7 +114,7 @@ jobs:
           cd baselines/jft
           python -m unittest -v deterministic_test.py
   test_jft_heteroscedastic:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install Python 3
@@ -142,7 +134,7 @@ jobs:
           cd baselines/jft
           python -m unittest -v heteroscedastic_test.py
   test_jft_sngp:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install Python 3
@@ -162,7 +154,7 @@ jobs:
           cd baselines/jft
           python -m unittest -v sngp_test.py
   test_jft_utils:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install Python 3
